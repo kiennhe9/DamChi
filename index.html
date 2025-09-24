@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Sinh Nhật</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+
+/* Nền gradient động + Matrix */
+body {
+  background: linear-gradient(120deg, #000000, #1a001a, #330033);
+  background-size: 300% 300%;
+  animation: bgMove 15s ease infinite;
+  overflow:hidden;
+  font-family:'Courier New',monospace;
+  color:#ff66cc;
+}
+@keyframes bgMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+#matrix {position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
+
+/* Nhập mật khẩu */
+#password-section {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:20px;z-index:5;
+  background:rgba(255,182,193,0.15);padding:30px;border:2px solid #ff99cc;border-radius:15px;
+  box-shadow:0 0 25px #ff66cc;
+}
+.form-box {display:flex;flex-direction:column;gap:15px;}
+.form-box .title {color:#ff99cc;font-size:1.5rem;text-shadow:0 0 15px #ff66cc;}
+input {padding:12px;border-radius:8px;border:2px solid #ff99cc;background:black;color:#ff99cc;font-size:1rem;outline:none;}
+button {
+  padding:12px;border-radius:8px;border:none;background:#ff66cc;color:black;
+  font-size:1rem;font-weight:bold;cursor:pointer;transition:0.3s;
+  box-shadow:0 0 10px #ff66cc, 0 0 20px #ff99cc inset;
+}
+button:hover {
+  background:#ff3399;
+  box-shadow:0 0 20px #ff3399, 0 0 40px #ff99cc inset;
+}
+.image-box img {width:120px;filter:drop-shadow(0 0 15px #ff66cc);}
+
+/* Các bước */
+.step {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;display:none;z-index:2;}
+.countdown {
+  font-size:8rem;color:#ff3399;
+  text-shadow:0 0 25px #fff,0 0 40px #ff99cc;
+  opacity:0;transform:scale(0.5);
+  animation: glow 2s infinite alternate;
+}
+.matrix-text {
+  font-size:3rem;color:#ff99cc;
+  text-shadow:0 0 20px #ff66cc,0 0 40px #ffccff;
+  animation: glow 2s infinite alternate;
+}
+.big {font-size:5rem;}
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff99cc; }
+  to { text-shadow: 0 0 20px #ff3399, 0 0 40px #ffccff; }
+}
+
+/* Final step */
+#finalStep {display:flex;align-items:flex-start;gap:30px;z-index:3;}
+#finalImage {
+  width:260px;
+  border-radius:20px;
+  border:3px solid #ff66cc;
+  box-shadow:
+    0 0 20px #ff66cc,
+    0 0 40px #ff99cc,
+    0 0 60px #ffccff,
+    0 0 80px rgba(255, 153, 204, 0.7);
+  animation:pulse 3s infinite, floatImg 6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes floatImg {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+#letterBox {
+  width:300px;background:#fff0f5;padding:20px;border-radius:15px;
+  border:2px solid #ff99cc;box-shadow:0 0 25px #ff66cc;color:#ff3399;
+  font-size:1.2rem;text-align:left;font-family:'Comic Sans MS',cursive;white-space:pre-line;
+  transform:rotateY(-90deg);transform-origin:left center;transition:transform 1s ease;
+}
+#loveText {
+  margin-top:15px;font-size:2rem;text-align:center;
+  animation: heartbeat 1.5s infinite;
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); color:#ff3399; }
+  50% { transform: scale(1.2); color:#ff0066; }
+}
+
+/* Rainbow text */
+.rainbow {
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-size:400% 100%;
+  animation: rainbowMove 5s linear infinite;
+}
+@keyframes rainbowMove {
+  from {background-position:0% 50%;}
+  to {background-position:100% 50%;}
+}
+
+/* Bóng bay & tim */
+.floating {position:absolute;font-size:2rem;animation:floatUp 6s linear forwards;}
+@keyframes floatUp {
+  0% {transform:translateY(100vh) rotate(0deg) scale(1); opacity:1;}
+  50% {transform:translateY(50vh) rotate(15deg) scale(1.2);}
+  100% {transform:translateY(-20vh) rotate(-15deg) scale(1.5);opacity:0;}
+}
+
+/* Confetti */
+.confetti {position:fixed;width:10px;height:10px;background:var(--color);top:-10px;opacity:0.9;animation:fall linear forwards;}
+@keyframes fall {to {transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+/* Sao lấp lánh */
+.star {
+  position:absolute;width:2px;height:2px;background:white;border-radius:50%;
+  opacity:0.8;animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  from {opacity:0.2; transform:scale(1);}
+  to {opacity:1; transform:scale(1.5);}
+}
+
+/* Heart shower */
+@keyframes rise {to { transform:translateY(-100vh); opacity:0; }}
+
+/* Mouse trail */
+@keyframes fadeTrail {to { transform:translateY(-20px); opacity:0; }}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<!-- Nhập mật khẩu -->
+<div id="password-section">
+  <div class="form-box">
+    <div class="title">Nhập mật khẩu 🎀</div>
+    <input type="password" id="password" placeholder="••••••">
+    <button onclick="checkPassword()">Mở khóa</button>
+  </div>
+  <div class="image-box">
+    <img src="damchi.png.jpg" alt="Cute Cake">
+  </div>
+</div>
+
+<!-- Các bước -->
+<div id="step2" class="step"><div id="countdown" class="countdown"></div></div>
+<div id="step3" class="step"><div id="decode1" class="matrix-text big"></div></div>
+<div id="step4" class="step"><div id="decode2" class="matrix-text rainbow"></div></div>
+<div id="step5" class="step"><div id="decode3" class="matrix-text"></div></div>
+<div id="step6" class="step"><div id="decode4" class="matrix-text"></div></div>
+
+<!-- Final step -->
+<div id="step7" class="step">
+  <div id="finalStep">
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <img id="finalImage" src="chi.jpg" alt="Ảnh sinh nhật">
+      <div id="loveText"></div>
+    </div>
+    <div id="letterBox"></div>
+  </div>
+</div>
+
+<script>
+// Matrix nền
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;canvas.width=window.innerWidth;
+const letters="1ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // bỏ số 0
+const fontSize=14;const columns=canvas.width/fontSize;
+const drops=Array(Math.floor(columns)).fill(1);
+function drawMatrix(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ff66cc";ctx.font=fontSize+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const text=letters.charAt(Math.floor(Math.random()*letters.length));
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+    if(drops[i]*fontSize>canvas.height&&Math.random()>0.975){drops[i]=0;}
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix,40);
+
+// Sao lấp lánh
+for(let i=0;i<50;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  star.style.animationDuration=(1+Math.random()*2)+"s";
+  document.body.appendChild(star);
+}
+
+// Logic mật khẩu
+let step=1;
+function showStep(n){
+  document.querySelectorAll(".step").forEach(el=>el.style.display="none");
+  document.getElementById("step"+n).style.display="block";
+}
+function checkPassword(){
+  const pass=document.getElementById("password").value;
+  if(pass==="0203"){
+    document.getElementById("password-section").style.display="none";
+    step=2;showStep(step);startCountdown();
+  } else alert("Sai mật khẩu!");
+}
+
+// Countdown fade
+function startCountdown(){
+  let count=3;
+  const countdownEl=document.getElementById("countdown");
+  function showNum(){
+    countdownEl.textContent=count;
+    countdownEl.style.transition="none";countdownEl.style.opacity=1;countdownEl.style.transform="scale(1)";
+    setTimeout(()=>{
+      countdownEl.style.transition="all 1s ease";
+      countdownEl.style.opacity=0;countdownEl.style.transform="scale(0.5)";
+    },200);
+    setTimeout(()=>{
+      count--;if(count>=0) showNum(); else nextStep();
+    },1200);
+  }
+  showNum();
+}
+
+// Decode chữ
+function decodeEffect(elementId,finalText,callback){
+  const chars="1ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // bỏ số 0
+  let display=Array(finalText.length).fill("1");let progress=0;
+  const interval=setInterval(()=>{
+    display=display.map((c,i)=>i<progress?finalText[i]:chars[Math.floor(Math.random()*chars.length)]);
+    document.getElementById(elementId).textContent=display.join("");
+    progress++;if(progress>finalText.length){clearInterval(interval);if(callback)setTimeout(callback,500);}},80);
+}
+
+function nextStep(){
+  step++;
+  if(step===3){showStep(step);decodeEffect("decode1","🎂",()=>nextStep());}
+  else if(step===4){showStep(step);decodeEffect("decode2","HAPPY BIRTHDAY",()=>nextStep());}
+  else if(step===5){showStep(step);decodeEffect("decode3","12.08.2009",()=>nextStep());}
+  else if(step===6){showStep(step);decodeEffect("decode4","ĐÀM QUỲNH CHI",()=>nextStep());}
+  else if(step===7){
+    showStep(step);
+    releaseBalloonsAndHearts();
+    showLetterBox();
+    typeLoveText("I LOVE YOU 💖");
+    setInterval(()=>firework(window.innerWidth/2, window.innerHeight/2), 2000);
+    showerHearts();
+  }
+}
+
+// Bóng bay & tim
+function releaseBalloonsAndHearts(){
+  const symbols=["🎈","❤️","💖","🎉"];
+  for(let i=0;i<30;i++){
+    const span=document.createElement("div");
+    span.className="floating";
+    span.style.left=Math.random()*100+"vw";
+    span.style.fontSize=(20+Math.random()*30)+"px";
+    span.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(),6000);
+  }
+}
+
+// Thư sinh nhật mở ra + typing từng ký tự
+function showLetterBox(){
+  const letter=document.getElementById("letterBox");
+  const text="Chúc sinh nhật thật vui vẻ!\nChúc mọi điều tốt đẹp nhất sẽ đến với em.\n❤️🎂💖";
+  letter.textContent="";
+  setTimeout(()=>{letter.style.transform="rotateY(0deg)";},200);
+
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      letter.textContent+=text.charAt(i);
+      i++;
+      setTimeout(typing,60);
+    }
+  }
+  setTimeout(typing,800);
+}
+
+// Typing chữ "I LOVE YOU"
+function typeLoveText(text){
+  const loveEl=document.getElementById("loveText");
+  let i=0;
+  const interval=setInterval(()=>{
+    loveEl.textContent=text.slice(0,i+1);
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  },150);
+}
+
+// Confetti
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    const conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.setProperty("--color",`hsl(${Math.random()*360},70%,60%)`);
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.animationDuration=(2+Math.random()*3)+"s";
+    conf.style.width=(5+Math.random()*5)+"px";
+    conf.style.height=(5+Math.random()*5)+"px";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+setInterval(createConfetti,500);
+
+// Firework
+function firework(x,y){
+  for(let i=0;i<30;i++){
+    const dot=document.createElement("div");
+    dot.style.position="fixed";
+    dot.style.left=x+"px";
+    dot.style.top=y+"px";
+    dot.style.width="6px";dot.style.height="6px";
+    dot.style.borderRadius="50%";
+    dot.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(dot);
+    const angle=Math.random()*2*Math.PI;
+    const distance=80+Math.random()*50;
+    const tx=Math.cos(angle)*distance;
+    const ty=Math.sin(angle)*distance;
+    dot.animate([
+      {transform:`translate(0,0)`,opacity:1},
+      {transform:`translate(${tx}px,${ty}px)`,opacity:0}
+    ],{duration:1500, easing:"ease-out"});
+    setTimeout(()=>dot.remove(),1500);
+  }
+}
+
+// Heart shower
+function showerHearts(){
+  for(let i=0;i<20;i++){
+    const heart=document.createElement("div");
+    heart.textContent="❤️";
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.bottom="0";
+    heart.style.fontSize=(10+Math.random()*30)+"px";
+    heart.style.animation=`rise ${2+Math.random()*3}s linear forwards`;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+// Mouse trail
+document.addEventListener("mousemove", e=>{
+  const trail=document.createElement("div");
+  trail.textContent="✨";
+  trail.style.position="fixed";
+  trail.style.left=e.pageX+"px";
+  trail.style.top=e.pageY+"px";
+  trail.style.pointerEvents="none";
+  trail.style.animation="fadeTrail 1s linear forwards";
+  document.body.appendChild(trail);
+  setTimeout(()=>trail.remove(),1000);
+});
+</script>
+</body>
+</html>
